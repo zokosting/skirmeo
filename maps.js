@@ -30,7 +30,8 @@ const MAPAS_CONFIG = {
         { nombre: "Tash'Var City", descripcion: "A Tau city. You'll get some help here.<br/>Map size: 1025" },
         { nombre: "Urban Turmoil", descripcion: "Fight inside an Imperial city." },
         { nombre: "Valley of Khorne" },
-        { nombre: "Velvet Duress", descripcion: "Archipelago of sand and vegetation in an open sea.<br/>Map size: 257" }
+        { nombre: "Velvet Duress", descripcion: "Archipelago of sand and vegetation in an open sea.<br/>Map size: 257" },
+        { nombre: "Volatile Ground", descripcion: "Ceaseless war melts snow in this pivotal point of the city.<br/>Map size: 257" }
     ],
     "3": [
         { nombre: "Coral Reef", descripcion: "Coral reef island with white sand, surrounded by sea.<br/>Map size: 257" },
