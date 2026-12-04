@@ -638,32 +638,42 @@ function generarPartida() {
         let iconHTML = '';
 
         if (index === 0) {
-            iconHTML = `<img src="icons/tau-saultn.png" class="inline-result-icon" style="margin-left: 0; margin-right: 6px;" alt="Saul'tn Sept">`;
+            iconHTML = `<img src="icons/tau-saultn.png" class="inline-result-icon" alt="Saul'tn Sept">`;
         } else if (raza === 'Tau Empire') {
-            iconHTML = `<img src="icons/tau-tau.png" class="inline-result-icon" style="margin-left: 0; margin-right: 6px;" alt="Tau Empire">`;
+            iconHTML = `<img src="icons/tau-tau.png" class="inline-result-icon" alt="Tau Empire">`;
         } else if (raza === '- Farsight Enclaves') {
-            iconHTML = `<img src="icons/tau-enclaves.png" class="inline-result-icon" style="margin-left: 0; margin-right: 6px;" alt="T'au - Farsight Enclaves">`;
+            iconHTML = `<img src="icons/tau-enclaves.png" class="inline-result-icon" alt="T'au - Farsight Enclaves">`;
         } else if (raza === '- Tyranids') {
-            iconHTML = `<img src="icons/tyranids.png" class="inline-result-icon" style="margin-left: 0; margin-right: 6px;" alt="Tyranids">`;
+            iconHTML = `<img src="icons/tyranids.png" class="inline-result-icon" alt="Tyranids">`;
         } else if (raza === '- Vostroyan Firstborn') {
-            iconHTML = `<img src="icons/imperialguard-vostroyans.png" class="inline-result-icon" style="margin-left: 0; margin-right: 6px;" alt="Vostroyan Firstborn">`;
+            iconHTML = `<img src="icons/imperialguard-vostroyans.png" class="inline-result-icon" alt="Vostroyan Firstborn">`;
         } else if (raza === 'Space Marines' && index > 0) {
             const chapter = chaptersSeleccionados[index] || CHAPTERS_DISPONIBLES[0];
             if (chapter === 'Black Templars') {
-                iconHTML = `<img src="icons/spacemarines-blacktemplars.png" class="inline-result-icon" style="margin-left: 0; margin-right: 6px;" alt="Black Templars">`;
+                iconHTML = `<img src="icons/spacemarines-blacktemplars.png" class="inline-result-icon" alt="Black Templars">`;
             } else if (chapter === 'Ultramarines') {
-                iconHTML = `<img src="icons/spacemarines-ultramarines.png" class="inline-result-icon" style="margin-left: 0; margin-right: 6px;" alt="Ultramarines">`;
+                iconHTML = `<img src="icons/spacemarines-ultramarines.png" class="inline-result-icon" alt="Ultramarines">`;
+            } else if (chapter === 'Salamanders') {
+                iconHTML = `<img src="icons/spacemarines-salamanders.jpg" class="inline-result-icon" alt="Salamanders">`;
+            } else if (chapter === 'Space Wolves') {
+                iconHTML = `<img src="icons/spacemarines-spacewolves.jpg" class="inline-result-icon" alt="Space Wolvess">`;
+            } else if (chapter === 'Imperial Fists') {
+                iconHTML = `<img src="icons/spacemarines-imperialfists.jpg" class="inline-result-icon" alt="Imperial Fists">`;
             } else if (chapter === 'Dark Angels') {
-                iconHTML = `<img src="icons/spacemarines-darkangels.png" class="inline-result-icon" style="margin-left: 0; margin-right: 6px;" alt="Dark Angels">`;
+                iconHTML = `<img src="icons/spacemarines-darkangels.png" class="inline-result-icon" alt="Dark Angels">`;
             } else if (chapter === 'Blood Angels') {
-                iconHTML = `<img src="icons/spacemarines-bloodangels.png" class="inline-result-icon" style="margin-left: 0; margin-right: 6px;" alt="Blood Angels">`;
+                iconHTML = `<img src="icons/spacemarines-bloodangels.png" class="inline-result-icon" alt="Blood Angels">`;
             }
+        }
+
+        if (!iconHTML) {
+            iconHTML = `<span class="inline-result-icon-spacer" aria-hidden="true"></span>`;
         }
 
         if (raza === 'Space Marines' && index > 0) {
             chapterInfo = ` (Chapter: ${chaptersSeleccionados[index] || CHAPTERS_DISPONIBLES[0]})`;
         }
-        resultadoHTML += `<li style="margin-bottom: 4px;"><strong>${jugadorNum}.</strong> ${iconHTML}${raza}${chapterInfo}</li>`;
+        resultadoHTML += `<li style="margin-bottom: 4px;">${iconHTML}<strong>${jugadorNum}.</strong> ${raza}${chapterInfo}</li>`;
     });
 
     resultadoHTML += `
