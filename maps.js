@@ -47,7 +47,7 @@ const MAPAS_CONFIG = {
         { nombre: "Apocalypse Later", descripcion: "Dense wooded area split by an estuary and a single CP.<br/>Map size: 513<br/>Strat. points: 16 | Critical loc.: 1 | Relics: 2 | Slag depos: 2" },
         { nombre: "Biffy's Peril" },
         { nombre: "Cold War", descripcion: "Frozen landscape with bodies of frozen water and military structures." },
-        { nombre: "Cris Nocturnes", descripcion: "Jungle ends in bridges to a temple in the night.<br/>Map size: 513<br/>Critical loc.: 3 | Strat. points: 13 | Relics: 4 | Slugs: 1" },
+        { nombre: "Cris Nocturnes", descripcion: "Jungle ends in bridges to a temple in the night.<br/>Map size: 513<br/>Strat. points: 13 | Critical loc.: 3 | Relics: 4 | Slugs: 1" },
         { nombre: "Imerial Guard Base", descripcion: "Large rocky base on the other side of the river.<br/>Map size: 513 | Strat. points: 14 | Relics: 2 | Slag depos: 3" },
         { nombre: "Living Contradiction", descripcion: "Corruption has reached the city of Hanamura.<br/>Map size: 513" },
         { nombre: "Mountain Trail" },
