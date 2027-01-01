@@ -174,9 +174,7 @@ hr {
     min-width: 0; 
 }
 
-.tau-image-container,
-.enclaves-image-container,
-.necrons-image-container {
+.image-container {
     display: none;
     align-items: center;
     justify-content: center;
@@ -187,11 +185,14 @@ hr {
     border-radius: 4px;
     height: 30px; 
     box-sizing: border-box;
+    overflow: hidden;
 }
 
-.tau-symbol-img,
-.enclaves-symbol-img,
-.necrons-symbol-img {
+.image-container.is-visible {
+    display: flex;
+}
+
+.symbol-img {
     max-height: 100%;
     max-width: 100%;
     object-fit: contain;

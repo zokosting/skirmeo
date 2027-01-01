@@ -67,6 +67,14 @@ const CONDICIONES_VICTORIA = [
     "- Blood for the Blood God – Blood points are earned by killing units and razing structures, 5000 blood points win"
 ];
 
+const ICONOS_RAZAS = {
+    "Tau Empire": { src: "icons/tau-tau.png", alt: "Tau Empire" },
+    "- Farsight Enclaves": { src: "icons/tau-enclaves.png", alt: "T'au - Farsight Enclaves" },
+    "- Tyranids": { src: "icons/tyranids.png", alt: "Tyranids" },
+    "Necrons": { src: "icons/necrons.png", alt: "Necrons" },
+    "- Vostroyan Firstborn": { src: "icons/imperialguard-vostroyans.png", alt: "Vostroyan Firstborn" }
+};
+
 // DOM Elements 
 const contenedorDesplegables = document.getElementById('contenedor-desplegables-razas');
 const instruccionRazas = document.getElementById('instruccion-razas');
@@ -80,6 +88,21 @@ const contenedorCondiciones = document.querySelector('.victoria-grid');
 const quickStartCheckbox = document.getElementById('quick-start');
 
 // --- 2. INTERFACE LOGIC FUNCTIONS ---
+
+function actualizarIconoRaza(playerId, raza) {
+    const container = document.getElementById(`faction-image-container-${playerId}`);
+    if (!container) return;
+
+    const config = ICONOS_RAZAS[raza];
+    if (!config) {
+        container.classList.remove('is-visible');
+        container.innerHTML = '';
+        return;
+    }
+
+    container.innerHTML = `<img src="${config.src}" alt="${config.alt}" class="symbol-img">`;
+    container.classList.add('is-visible');
+}
 
 function generarDesplegablesRazas() {
     const searchContainer = document.getElementById('busqueda-mapa-container');
@@ -158,52 +181,14 @@ function generarDesplegablesRazas() {
         
         raceWrapper.appendChild(chapterContainer);
 
-        // Contenedor para la imagen de Tau Empire en el desplegable
-        const tauImageContainer = document.createElement('div');
-        tauImageContainer.id = `tau-image-container-${playerId}`;
-        tauImageContainer.classList.add('tau-image-container');
-        tauImageContainer.style.display = select.value === 'Tau Empire' ? 'flex' : 'none';
-        tauImageContainer.innerHTML = `<img src="icons/tau-tau.png" alt="Tau Empire" class="tau-symbol-img">`;
-        
-        raceWrapper.appendChild(tauImageContainer);
-
-        // Contenedor para la imagen de Farsight Enclaves en el desplegable
-        const enclavesImageContainer = document.createElement('div');
-        enclavesImageContainer.id = `enclaves-image-container-${playerId}`;
-        enclavesImageContainer.classList.add('enclaves-image-container');
-        enclavesImageContainer.style.display = select.value === '- Farsight Enclaves' ? 'flex' : 'none';
-        enclavesImageContainer.innerHTML = `<img src="icons/tau-enclaves.png" alt="T'au - Farsight Enclaves" class="enclaves-symbol-img">`;
-        
-        raceWrapper.appendChild(enclavesImageContainer);
-
-        // Contenedor para la imagen de Tyranids en el desplegable
-        const tyranidsImageContainer = document.createElement('div');
-        tyranidsImageContainer.id = `tyranids-image-container-${playerId}`;
-        tyranidsImageContainer.classList.add('tau-image-container');
-        tyranidsImageContainer.style.display = select.value === '- Tyranids' ? 'flex' : 'none';
-        tyranidsImageContainer.innerHTML = `<img src="icons/tyranids.png" alt="Tyranids" class="tyranids-symbol-img">`;
-        
-        raceWrapper.appendChild(tyranidsImageContainer);
-
-        // Contenedor para la imagen de Necrons en el desplegable
-        const necronsImageContainer = document.createElement('div');
-        necronsImageContainer.id = `necrons-image-container-${playerId}`;
-        necronsImageContainer.classList.add('necrons-image-container');
-        necronsImageContainer.style.display = select.value === 'Necrons' ? 'flex' : 'none';
-        necronsImageContainer.innerHTML = `<img src="icons/necrons.png" alt="Necrons" class="necrons-symbol-img">`;
-        
-        raceWrapper.appendChild(necronsImageContainer);
-
-        // Contenedor para la imagen de Vostroyan Firstborn en el desplegable
-        const vostroyanImageContainer = document.createElement('div');
-        vostroyanImageContainer.id = `vostroyan-image-container-${playerId}`;
-        vostroyanImageContainer.classList.add('tau-image-container');
-        vostroyanImageContainer.style.display = select.value === '- Vostroyan Firstborn' ? 'flex' : 'none';
-        vostroyanImageContainer.innerHTML = `<img src="icons/imperialguard-vostroyans.png" alt="Vostroyan Firstborn" class="vostroyan-symbol-img">`;
-        
-        raceWrapper.appendChild(vostroyanImageContainer);
+        const factionImageContainer = document.createElement('div');
+        factionImageContainer.id = `faction-image-container-${playerId}`;
+        factionImageContainer.classList.add('image-container');
+        raceWrapper.appendChild(factionImageContainer);
         
         if (contenedorDesplegables) contenedorDesplegables.appendChild(raceWrapper);
+
+        actualizarIconoRaza(playerId, select.value);
     }
     
     generarSeleccionMapa();
@@ -334,35 +319,12 @@ function seleccionarMapaAleatorio() {
 function toggleChapterSelect(selectElement) {
     const playerId = selectElement.id.split('-').pop();
     const chapterContainer = document.getElementById(`chapter-container-${playerId}`);
-    const tauContainer = document.getElementById(`tau-image-container-${playerId}`);
-    const enclavesContainer = document.getElementById(`enclaves-image-container-${playerId}`);
-    const tyranidsContainer = document.getElementById(`tyranids-image-container-${playerId}`);
-    const necronsContainer = document.getElementById(`necrons-image-container-${playerId}`);
-    const vostroyanContainer = document.getElementById(`vostroyan-image-container-${playerId}`);
     
     if (chapterContainer) {
         chapterContainer.style.display = selectElement.value === 'Space Marines' ? 'flex' : 'none';
     }
 
-    if (tauContainer) {
-        tauContainer.style.display = selectElement.value === 'Tau Empire' ? 'flex' : 'none';
-    }
-
-    if (enclavesContainer) {
-        enclavesContainer.style.display = selectElement.value === '- Farsight Enclaves' ? 'flex' : 'none';
-    }
-
-    if (tyranidsContainer) {
-        tyranidsContainer.style.display = selectElement.value === '- Tyranids' ? 'flex' : 'none';
-    }
-
-    if (necronsContainer) {
-        necronsContainer.style.display = selectElement.value === 'Necrons' ? 'flex' : 'none';
-    }
-
-    if (vostroyanContainer) {
-        vostroyanContainer.style.display = selectElement.value === '- Vostroyan Firstborn' ? 'flex' : 'none';
-    }
+    actualizarIconoRaza(playerId, selectElement.value);
 }
 
 function randomizeAllRaces() {
@@ -653,16 +615,9 @@ function generarPartida() {
 
         if (index === 0) {
             iconHTML = `<img src="icons/tau-saultn.png" class="inline-result-icon" alt="Saul'tn Sept">`;
-        } else if (raza === 'Tau Empire') {
-            iconHTML = `<img src="icons/tau-tau.png" class="inline-result-icon" alt="Tau Empire">`;
-        } else if (raza === '- Farsight Enclaves') {
-            iconHTML = `<img src="icons/tau-enclaves.png" class="inline-result-icon" alt="T'au - Farsight Enclaves">`;
-        } else if (raza === '- Tyranids') {
-            iconHTML = `<img src="icons/tyranids.png" class="inline-result-icon" alt="Tyranids">`;
-        } else if (raza === 'Necrons') {
-            iconHTML = `<img src="icons/necrons.png" class="inline-result-icon" alt="Necrons">`;
-        } else if (raza === '- Vostroyan Firstborn') {
-            iconHTML = `<img src="icons/imperialguard-vostroyans.png" class="inline-result-icon" alt="Vostroyan Firstborn">`;
+        } else if (ICONOS_RAZAS[raza]) {
+            const icono = ICONOS_RAZAS[raza];
+            iconHTML = `<img src="${icono.src}" class="inline-result-icon" alt="${icono.alt}">`;
         } else if (raza === 'Space Marines' && index > 0) {
             const chapter = chaptersSeleccionados[index] || CHAPTERS_DISPONIBLES[0];
             if (chapter === 'Black Templars') {
