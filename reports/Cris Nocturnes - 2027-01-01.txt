@@ -1,0 +1,25 @@
+# === EVENT REPORT ===
+
+
+## 4 Players:
+1. T'au Empire (Saul'tn Sept)
+2. - Farsight Enclaves
+3. - Tyranids
+4. - Tyranids
+
+## Map:
+Cris Nocturnes
+Jungle ends in bridges to a temple in the night.
+Map size: 513
+Critical loc.: 3
+
+## Configuration:
+Annihilate – Win by destroying all of the enemy’s unit-producing buildings
+Destroy HQ – Win by razing all HQ buildings of the opponent
+Resource Rate: Standard
+Hard
+## Status: NO
+
+## Background:
+De nuevo, una horda tiránida emerge de la noche para asediar las bases t'au, forzándoles a hacer uso de la fuerza militar.
+
