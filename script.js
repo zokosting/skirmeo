@@ -55,7 +55,7 @@ const CONDICIONES_VICTORIA = [
     "Annihilate – Win by destroying all of the enemy’s unit-producing buildings",
     "Game Timer – The game ends when time runs out",
     "Assassinate – Win by killing the enemy commander(s)",
-    "Control Area – Win by controlling a majority (e.g., two-thirds) of the map’s strategic points for a set period",
+    "Control Area – Win by controlling a majority (e.g., 2/3) of the map’s strategic points for a set period",
     "Destroy HQ – Win by razing all HQ buildings of the opponent",
     "Economic Victory – Win by amassing a large amount of resources (e.g., requisition & power) and holding them",
     "Take and Hold – Win by maintaining control of more than half of the map’s critical locations for a given time",
@@ -64,7 +64,7 @@ const CONDICIONES_VICTORIA = [
     "- Servidor Hunt – Find and return over 50% of the servitors scattered around the map before your enemy does the same",
     "- Power Up – Construct and defend your faction's buildings on 50% or more of the Slag Deposits on the map",
     "- Extermination – Victory achieved by destroying all enemy buildings and units before they destroy yours",
-    "- Blood for the Blood God – Blood points are earned by killing units and razing structures, wins the first to reach 5000 blood points"
+    "- Blood for the Blood God – Blood points are earned by killing units and razing structures, 5000 blood points win"
 ];
 
 // DOM Elements 
@@ -176,21 +176,30 @@ function generarDesplegablesRazas() {
         
         raceWrapper.appendChild(enclavesImageContainer);
 
-        // NUEVO: Contenedor para la imagen de Tyranids en el desplegable
+        // Contenedor para la imagen de Tyranids en el desplegable
         const tyranidsImageContainer = document.createElement('div');
         tyranidsImageContainer.id = `tyranids-image-container-${playerId}`;
         tyranidsImageContainer.classList.add('tau-image-container');
         tyranidsImageContainer.style.display = select.value === '- Tyranids' ? 'flex' : 'none';
-        tyranidsImageContainer.innerHTML = `<img src="icons/tyranids.png" alt="Tyranids" class="tau-symbol-img">`;
+        tyranidsImageContainer.innerHTML = `<img src="icons/tyranids.png" alt="Tyranids" class="tyranids-symbol-img">`;
         
         raceWrapper.appendChild(tyranidsImageContainer);
 
-        // NUEVO: Contenedor para la imagen de Vostroyan Firstborn en el desplegable
+        // Contenedor para la imagen de Necrons en el desplegable
+        const necronsImageContainer = document.createElement('div');
+        necronsImageContainer.id = `necrons-image-container-${playerId}`;
+        necronsImageContainer.classList.add('necrons-image-container');
+        necronsImageContainer.style.display = select.value === 'Necrons' ? 'flex' : 'none';
+        necronsImageContainer.innerHTML = `<img src="icons/necrons.png" alt="Necrons" class="necrons-symbol-img">`;
+        
+        raceWrapper.appendChild(necronsImageContainer);
+
+        // Contenedor para la imagen de Vostroyan Firstborn en el desplegable
         const vostroyanImageContainer = document.createElement('div');
         vostroyanImageContainer.id = `vostroyan-image-container-${playerId}`;
         vostroyanImageContainer.classList.add('tau-image-container');
         vostroyanImageContainer.style.display = select.value === '- Vostroyan Firstborn' ? 'flex' : 'none';
-        vostroyanImageContainer.innerHTML = `<img src="icons/imperialguard-vostroyans.png" alt="Vostroyan Firstborn" class="tau-symbol-img">`;
+        vostroyanImageContainer.innerHTML = `<img src="icons/imperialguard-vostroyans.png" alt="Vostroyan Firstborn" class="vostroyan-symbol-img">`;
         
         raceWrapper.appendChild(vostroyanImageContainer);
         
@@ -328,6 +337,7 @@ function toggleChapterSelect(selectElement) {
     const tauContainer = document.getElementById(`tau-image-container-${playerId}`);
     const enclavesContainer = document.getElementById(`enclaves-image-container-${playerId}`);
     const tyranidsContainer = document.getElementById(`tyranids-image-container-${playerId}`);
+    const necronsContainer = document.getElementById(`necrons-image-container-${playerId}`);
     const vostroyanContainer = document.getElementById(`vostroyan-image-container-${playerId}`);
     
     if (chapterContainer) {
@@ -344,6 +354,10 @@ function toggleChapterSelect(selectElement) {
 
     if (tyranidsContainer) {
         tyranidsContainer.style.display = selectElement.value === '- Tyranids' ? 'flex' : 'none';
+    }
+
+    if (necronsContainer) {
+        necronsContainer.style.display = selectElement.value === 'Necrons' ? 'flex' : 'none';
     }
 
     if (vostroyanContainer) {
@@ -645,6 +659,8 @@ function generarPartida() {
             iconHTML = `<img src="icons/tau-enclaves.png" class="inline-result-icon" alt="T'au - Farsight Enclaves">`;
         } else if (raza === '- Tyranids') {
             iconHTML = `<img src="icons/tyranids.png" class="inline-result-icon" alt="Tyranids">`;
+        } else if (raza === 'Necrons') {
+            iconHTML = `<img src="icons/necrons.png" class="inline-result-icon" alt="Necrons">`;
         } else if (raza === '- Vostroyan Firstborn') {
             iconHTML = `<img src="icons/imperialguard-vostroyans.png" class="inline-result-icon" alt="Vostroyan Firstborn">`;
         } else if (raza === 'Space Marines' && index > 0) {
