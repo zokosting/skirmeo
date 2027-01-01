@@ -18,8 +18,9 @@ Annihilate – Win by destroying all of the enemy’s unit-producing buildings
 Destroy HQ – Win by razing all HQ buildings of the opponent
 Resource Rate: Standard
 Hard
-## Status: NO
+## Status: WIN
 
 ## Background:
 De nuevo, una horda tiránida emerge de la noche para asediar las bases t'au, forzándoles a hacer uso de la fuerza militar.
-
+Aunque los primeros momentos de desconcierto ocasionaron muchas pérdidas tau, la intervención de las fuerzas aéreas terminaron por aniquilar el intento de invasión.
+¿Cómo pudieron acumularse tantos monstruos de manera tan inadvertida? - se preguntaban. No cabía duda, el planeta estaba infestado.
